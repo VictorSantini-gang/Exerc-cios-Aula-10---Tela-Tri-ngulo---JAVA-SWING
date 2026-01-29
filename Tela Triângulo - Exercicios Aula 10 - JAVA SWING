@@ -1,0 +1,45 @@
+public telaTriangulo() {
+        initComponents();
+        panResposta.setVisible(false);
+
+
+
+private void sliAStateChanged(javax.swing.event.ChangeEvent evt) {                                  
+        // TODO add your handling code here:
+        lblA.setText(Integer.toString(sliA.getValue()));
+
+
+
+private void sliBStateChanged(javax.swing.event.ChangeEvent evt) {                                  
+        // TODO add your handling code here:
+        lblB.setText(Integer.toString(sliB.getValue()));
+
+
+
+private void sliCStateChanged(javax.swing.event.ChangeEvent evt) {                                  
+        // TODO add your handling code here:
+        lblC.setText(Integer.toString(sliC.getValue()));
+
+
+
+private void btnVerificarActionPerformed(java.awt.event.ActionEvent evt) {                                             
+        // TODO add your handling code here:
+        int a = sliA.getValue();
+        int b = sliB.getValue();
+        int c = sliC.getValue();
+        if (a<b+c && b<a+c && c<a+b) {
+            lblStatus.setText("Formam um Triângulo");
+            if(a==b && b==c) {
+                lblTipo.setText("Equilatero");
+            } else if (a!=b && b!=c && a!=c) {
+                lblTipo.setText("Escaleno");
+            } else {
+                lblTipo.setText("Isósceles");
+            }
+        } else {
+            lblStatus.setText("Não formam um Triângulo");
+            lblTipo.setText("----");
+        }
+        panResposta.setVisible(true);
+        
+    }                                           
